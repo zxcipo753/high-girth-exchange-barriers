@@ -1,0 +1,689 @@
+{
+  "bipartite_residual": [
+    {
+      "added": [
+        16,
+        22,
+        23,
+        28,
+        29,
+        35
+      ],
+      "blockers": 2,
+      "degree": 4,
+      "direct_radius": 5,
+      "examined": 1517,
+      "girth": 5,
+      "independent_side": 14,
+      "order": 42,
+      "path_depth": 2,
+      "plant": 14,
+      "removed": [
+        0,
+        1,
+        2,
+        9,
+        10
+      ],
+      "search_limit": 6
+    },
+    {
+      "added": [
+        36,
+        52,
+        68,
+        70,
+        86,
+        102
+      ],
+      "blockers": 2,
+      "degree": 6,
+      "direct_radius": 5,
+      "examined": 53318,
+      "girth": 5,
+      "independent_side": 51,
+      "order": 136,
+      "path_depth": 2,
+      "plant": 34,
+      "removed": [
+        0,
+        1,
+        2,
+        19,
+        21
+      ],
+      "search_limit": 6
+    },
+    {
+      "added": [],
+      "blockers": 3,
+      "degree": 8,
+      "direct_radius": null,
+      "examined": 134138,
+      "girth": 5,
+      "independent_side": 124,
+      "order": 341,
+      "plant": 93,
+      "removed": [],
+      "search_limit": 3
+    }
+  ],
+  "configuration_first_moment": {
+    "pairings": 10395,
+    "totals_by_size": [
+      10395,
+      56700,
+      75600,
+      14400
+    ]
+  },
+  "critical_graph": {
+    "edges": 62,
+    "girth": 5,
+    "kempe_lengths": {
+      "3": 34,
+      "5": 45,
+      "7": 6,
+      "11": 2
+    },
+    "maximum_degree": 6,
+    "order": 29
+  },
+  "double_covers": {
+    "Heawood": {
+      "cover_alpha": 14,
+      "disjoint_alpha": 14,
+      "first_coefficient_difference": null
+    },
+    "McGee": {
+      "cover_alpha": 24,
+      "disjoint_alpha": 20,
+      "first_coefficient_difference": [
+        7,
+        64
+      ]
+    },
+    "Petersen": {
+      "cover_alpha": 10,
+      "disjoint_alpha": 8,
+      "first_coefficient_difference": [
+        5,
+        24
+      ]
+    }
+  },
+  "environment": {
+    "networkx": "3.6.1",
+    "numpy": "2.4.6",
+    "python": "3.13.5"
+  },
+  "field_covers": [
+    {
+      "blockers": 4,
+      "degree": 31,
+      "direct_radius_lower_bound": 14,
+      "girth_lower_bound": 6,
+      "order": 67270,
+      "plant": 7688
+    },
+    {
+      "blockers": 5,
+      "degree": 127,
+      "direct_radius_lower_bound": 22,
+      "girth_lower_bound": 6,
+      "order": 4258056,
+      "plant": 161290
+    }
+  ],
+  "internal_pairings": {
+    "0": {
+      "completions_per_pattern": 720,
+      "patterns": 1
+    },
+    "1": {
+      "completions_per_pattern": 360,
+      "patterns": 15
+    },
+    "2": {
+      "completions_per_pattern": 90,
+      "patterns": 45
+    },
+    "3": {
+      "completions_per_pattern": 15,
+      "patterns": 15
+    }
+  },
+  "locked_colorings": [
+    {
+      "full_coloring_size": 3,
+      "girth": 5,
+      "order": 10,
+      "path_length": 3,
+      "terminals": 3
+    },
+    {
+      "full_coloring_size": 3,
+      "girth": 7,
+      "order": 29,
+      "path_length": 5,
+      "terminals": 4
+    },
+    {
+      "full_coloring_size": 3,
+      "girth": 9,
+      "order": 97,
+      "path_length": 7,
+      "terminals": 6
+    }
+  ],
+  "numerical_constants": {
+    "direct_threshold": 0.4639219059730689,
+    "path_parameters": [
+      {
+        "final_capacity": 1.3865195714327059,
+        "minimum_capacity": 0.2508789579098932,
+        "step_size": 0.030637924148871454,
+        "steps": 19,
+        "tolerance": 0.1
+      },
+      {
+        "final_capacity": 1.3729378839120163,
+        "minimum_capacity": 0.07953245807540778,
+        "step_size": 0.009953557400460607,
+        "steps": 62,
+        "tolerance": 0.03
+      },
+      {
+        "final_capacity": 1.3695101581837887,
+        "minimum_capacity": 0.02695426390122976,
+        "step_size": 0.0033716159076804175,
+        "steps": 186,
+        "tolerance": 0.01
+      }
+    ],
+    "path_threshold": 0.36787944117144233,
+    "quarter_log_tail_bound": 0.19914827347145578
+  },
+  "overlaps_roots_and_cuts": {
+    "Heawood": {
+      "cut_lower_bound": 3.6797,
+      "fraction_of_edges_crossing": 0.714286,
+      "numerical_zero_distance": 0.171806,
+      "ordered_maximum_set_overlaps": {
+        "0": 2,
+        "7": 2
+      }
+    },
+    "Hoffman-Singleton": {
+      "cut_lower_bound": 9.281358,
+      "fraction_of_edges_crossing": 0.685714,
+      "numerical_zero_distance": 0.07043,
+      "ordered_maximum_set_overlaps": {
+        "0": 700,
+        "3": 3500,
+        "5": 4200,
+        "8": 1500,
+        "15": 100
+      }
+    },
+    "McGee": {
+      "cut_lower_bound": 7.067661,
+      "fraction_of_edges_crossing": 0.805556,
+      "numerical_zero_distance": 0.162937,
+      "ordered_maximum_set_overlaps": {
+        "0": 32,
+        "8": 8,
+        "9": 16,
+        "10": 8
+      }
+    },
+    "Petersen": {
+      "cut_lower_bound": 2.92202,
+      "fraction_of_edges_crossing": 0.8,
+      "numerical_zero_distance": 0.181155,
+      "ordered_maximum_set_overlaps": {
+        "1": 20,
+        "4": 5
+      }
+    },
+    "R3-30": {
+      "cut_lower_bound": 9.728488,
+      "fraction_of_edges_crossing": 0.866667,
+      "numerical_zero_distance": 0.162595,
+      "ordered_maximum_set_overlaps": {
+        "2": 4,
+        "3": 2,
+        "11": 2,
+        "12": 4,
+        "13": 4
+      }
+    },
+    "R3-36": {
+      "cut_lower_bound": 11.751744,
+      "fraction_of_edges_crossing": 0.87037,
+      "numerical_zero_distance": 0.160717,
+      "ordered_maximum_set_overlaps": {
+        "16": 1
+      }
+    },
+    "R4-30": {
+      "cut_lower_bound": null,
+      "fraction_of_edges_crossing": 0.766667,
+      "numerical_zero_distance": 0.125474,
+      "ordered_maximum_set_overlaps": {
+        "0": 400,
+        "1": 494,
+        "2": 278,
+        "3": 136,
+        "4": 104,
+        "5": 154,
+        "6": 230,
+        "7": 300,
+        "8": 326,
+        "9": 274,
+        "10": 166,
+        "11": 54
+      }
+    }
+  },
+  "regular_residual": {
+    "12": {
+      "added": [
+        20,
+        21,
+        22,
+        23,
+        24,
+        26,
+        27
+      ],
+      "alpha": 13,
+      "degree": 3,
+      "direct_radius": 6,
+      "examined": 2451,
+      "girth": 5,
+      "order": 30,
+      "path_depth": 2,
+      "plant": 12,
+      "removed": [
+        3,
+        4,
+        6,
+        7,
+        9,
+        11
+      ],
+      "replacement_profile": {
+        "4": 4,
+        "5": 5,
+        "6": 7,
+        "8": 9
+      },
+      "sampling_attempt": 16
+    },
+    "16": {
+      "added": [
+        24,
+        25,
+        29,
+        30,
+        31,
+        32,
+        33,
+        37
+      ],
+      "alpha": 17,
+      "degree": 3,
+      "direct_radius": 7,
+      "examined": 25118,
+      "girth": 5,
+      "order": 40,
+      "path_depth": 2,
+      "plant": 16,
+      "removed": [
+        3,
+        5,
+        6,
+        7,
+        10,
+        11,
+        14
+      ],
+      "replacement_profile": {
+        "6": 6,
+        "7": 8,
+        "8": 9,
+        "10": 11
+      },
+      "sampling_attempt": 6
+    }
+  },
+  "replica_components": {
+    "Heawood": {
+      "imbalance_sum": 475664,
+      "ordered_pairs": 209764,
+      "singleton_sum": 357532,
+      "squared_imbalance_sum": 521696
+    },
+    "Petersen": {
+      "imbalance_sum": 8120,
+      "ordered_pairs": 5776,
+      "singleton_sum": 6480,
+      "squared_imbalance_sum": 8160
+    }
+  },
+  "sample_graphs": {
+    "Heawood": {
+      "activities": [
+        1,
+        3,
+        9
+      ],
+      "coefficients": [
+        1,
+        14,
+        70,
+        154,
+        147,
+        56,
+        14,
+        2
+      ],
+      "largest_deletion_ratio": 1.0,
+      "maximum_exchange_gains": [
+        -1,
+        -2,
+        -2
+      ],
+      "occupation": [
+        0.246725,
+        0.351845,
+        0.441826
+      ],
+      "pressure": [
+        0.437634,
+        0.765198,
+        1.20562
+      ]
+    },
+    "Hoffman-Singleton": {
+      "activities": [
+        1,
+        7,
+        49
+      ],
+      "coefficients": [
+        1,
+        50,
+        1050,
+        12250,
+        88375,
+        414750,
+        1295700,
+        2708150,
+        3748125,
+        3342500,
+        1829450,
+        575400,
+        103425,
+        14000,
+        1500,
+        100
+      ],
+      "largest_deletion_ratio": 0.659861,
+      "maximum_exchange_gains": [
+        -1,
+        -2,
+        -2
+      ],
+      "occupation": [
+        0.163192,
+        0.247027,
+        0.293401
+      ],
+      "pressure": [
+        0.329283,
+        0.72692,
+        1.266008
+      ]
+    },
+    "McGee": {
+      "activities": [
+        1,
+        3,
+        9
+      ],
+      "coefficients": [
+        1,
+        24,
+        240,
+        1304,
+        4212,
+        8328,
+        10024,
+        7072,
+        2668,
+        424,
+        8
+      ],
+      "largest_deletion_ratio": 0.73594,
+      "maximum_exchange_gains": [
+        0,
+        0,
+        -1
+      ],
+      "occupation": [
+        0.240237,
+        0.310342,
+        0.354244
+      ],
+      "pressure": [
+        0.435127,
+        0.739878,
+        1.107153
+      ]
+    },
+    "Petersen": {
+      "activities": [
+        1,
+        3,
+        9
+      ],
+      "coefficients": [
+        1,
+        10,
+        30,
+        30,
+        5
+      ],
+      "largest_deletion_ratio": 0.75,
+      "maximum_exchange_gains": [
+        -1,
+        -1,
+        0
+      ],
+      "occupation": [
+        0.236842,
+        0.304749,
+        0.352787
+      ],
+      "pressure": [
+        0.433073,
+        0.732383,
+        1.095424
+      ]
+    },
+    "R3-30": {
+      "activities": [
+        1,
+        3,
+        9
+      ],
+      "coefficients": [
+        1,
+        30,
+        390,
+        2890,
+        13515,
+        41729,
+        86512,
+        120139,
+        109570,
+        63079,
+        21433,
+        3841,
+        291,
+        4
+      ],
+      "largest_deletion_ratio": 0.729453,
+      "maximum_exchange_gains": [
+        -1,
+        -1,
+        -1
+      ],
+      "occupation": [
+        0.239998,
+        0.312379,
+        0.362699
+      ],
+      "pressure": [
+        0.43488,
+        0.740198,
+        1.113039
+      ]
+    },
+    "R3-36": {
+      "activities": [
+        1,
+        3,
+        9
+      ],
+      "coefficients": [
+        1,
+        36,
+        576,
+        5412,
+        33246,
+        140717,
+        421429,
+        903011,
+        1383959,
+        1501168,
+        1127645,
+        565841,
+        179165,
+        32691,
+        2967,
+        108,
+        1
+      ],
+      "largest_deletion_ratio": 0.730505,
+      "maximum_exchange_gains": [
+        -1,
+        -1,
+        -1
+      ],
+      "occupation": [
+        0.239957,
+        0.311986,
+        0.363054
+      ],
+      "pressure": [
+        0.434882,
+        0.739977,
+        1.112561
+      ]
+    },
+    "R4-30": {
+      "activities": [
+        1,
+        4,
+        16
+      ],
+      "coefficients": [
+        1,
+        30,
+        375,
+        2557,
+        10467,
+        26700,
+        42697,
+        42026,
+        24340,
+        7625,
+        1105,
+        54
+      ],
+      "largest_deletion_ratio": null,
+      "maximum_exchange_gains": [
+        0,
+        0,
+        0
+      ],
+      "occupation": [
+        0.212936,
+        0.288597,
+        0.335473
+      ],
+      "pressure": [
+        0.399007,
+        0.749787,
+        1.185678
+      ]
+    }
+  },
+  "status": "passed",
+  "triangle_free_atlas": {
+    "deletion_sets": 6046,
+    "graphs": 172,
+    "maximum_sets": 382
+  },
+  "unconditioned_pairing": {
+    "blockers": 5,
+    "degree": 127,
+    "layers": [
+      {
+        "eligible": 263,
+        "fraction": 0.4,
+        "greedy_lower_bound": 184,
+        "internal_pairs": 158,
+        "loop_vertices": 1
+      },
+      {
+        "eligible": 539,
+        "fraction": 0.465,
+        "greedy_lower_bound": 277,
+        "internal_pairs": 674,
+        "loop_vertices": 1
+      },
+      {
+        "eligible": 1252,
+        "fraction": 0.55,
+        "greedy_lower_bound": 414,
+        "internal_pairs": 3722,
+        "loop_vertices": 1
+      }
+    ],
+    "outside": 25400,
+    "plant": 1000,
+    "seed": 281
+  },
+  "uniform_restrictions": [
+    {
+      "inclusions": 100,
+      "independent_size": 4,
+      "order": 10,
+      "restriction_size": 7,
+      "subsets": 120,
+      "successful_subsets": 90
+    },
+    {
+      "inclusions": 784,
+      "independent_size": 6,
+      "order": 14,
+      "restriction_size": 9,
+      "subsets": 2002,
+      "successful_subsets": 532
+    }
+  ]
+}

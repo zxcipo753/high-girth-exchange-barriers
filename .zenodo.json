@@ -1,0 +1,29 @@
+{
+  "title": "Exchange barriers for independent sets in high-girth regular graphs",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "publication_date": "2026-12-10",
+  "version": "1.0.0",
+  "creators": [
+    {
+      "name": "Peng, Qian",
+      "orcid": "0009-0009-2486-2485",
+      "affiliations": []
+    },
+    {
+      "name": "Wu, Peiwei",
+      "orcid": "0009-0008-3096-1669",
+      "affiliations": []
+    }
+  ],
+  "description": "<p>Finite regular graphs of arbitrarily large prescribed girth can have a planted independent set of size m asymptotic to n log(d)/d for which every improvement incurs a linear loss. With a bipartite residual graph, both the minimum number of planted vertices removed in an improving exchange and the minimum temporary loss along a single-vertex path are asymptotic to m/e. With a random regular residual graph, the independence number is asymptotic to 2n log(d)/d and the minimum path loss is again asymptotic to m/e. The direct exchange has leading constant p = 0.4639219059…, determined by 1 + log(p) = p/2. At any fixed deletion fraction t in (0,1], the limiting independent replacement count divided by m is 2 max(1 + log(t), 0).</p><p>Random deletion from a maximum independent set in a triangle-free graph bounds the number of outside vertices with few neighbors in the set. A uniform complex zero-free neighborhood of an interval of activities yields the homogeneous tree occupation along regular graph sequences of growing girth. The random regular pressure has distinct leading formulas below and above activity d. Component imbalances in two independent samples, cut sizes, and Kempe paths give further necessary conditions for extremal examples.</p>",
+  "keywords": [
+    "independent sets",
+    "graph reconfiguration",
+    "high girth",
+    "random regular graphs",
+    "hard-core model"
+  ],
+  "license": "cc-by-4.0",
+  "access_right": "open"
+}

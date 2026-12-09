@@ -1,0 +1,1148 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[letterpaper,margin=1.08in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,tikz}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Exchange barriers for independent sets in high-girth regular graphs},
+  pdfauthor={Qian Peng and Peiwei Wu},
+  pdfsubject={Extremal and probabilistic graph theory},
+  pdfkeywords={independent sets, graph reconfiguration, high girth, random regular graphs, hard-core model}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\newtheorem{corollary}[lemma]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\M}{M_I}
+\newcommand{\RR}{R_{>}}
+\newcommand{\DD}{D_{>}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\raggedbottom
+\title{Exchange barriers for independent sets\\in high-girth regular graphs}
+\author{Qian Peng\thanks{Corresponding author. \href{mailto:qianpeng@student.unimelb.edu.au}{\texttt{qianpeng@student.unimelb.edu.au}}.}\\[-1pt]
+  {\footnotesize\href{https://orcid.org/0009-0009-2486-2485}{ORCID 0009-0009-2486-2485}}
+  \and Peiwei Wu\\[-1pt]
+  {\footnotesize\href{https://orcid.org/0009-0008-3096-1669}{ORCID 0009-0008-3096-1669}}}
+\date{December 10, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+How many vertices of an independent set must be removed to reach a larger one?
+We construct regular graphs of arbitrarily large prescribed girth with a specified
+independent set of size \(m\sim n\log d/d\). When the graph outside this set is
+bipartite, both the smallest improving exchange and the least temporary loss
+along a path of single-vertex moves have size \((e^{-1}+o(1))m\).
+With a random regular graph outside the set, the independence number is
+\((2+o(1))n\log d/d\). The least path loss still has leading constant \(e^{-1}\),
+but the smallest improving exchange has constant \(p_*=0.4639219059\ldots\),
+where \(1+\log p_*=p_*/2\). We determine the pointwise replacement profile
+and construct a path attaining the smaller loss. For a maximum independent
+set in a triangle-free graph, we also bound the number of outside vertices
+with few neighbors in the set. A separate, conditional result relates uniform
+complex zero-freeness to independence density along growing-girth sequences.
+
+\smallskip\noindent
+\emph{Keywords.} Independent sets, graph reconfiguration, high girth,
+random regular graphs, hard-core model.\\
+\emph{2020 Mathematics Subject Classification.} Primary 05C69.
+Secondary 05C80, 05C15, 05C31.
+\end{abstract}
+
+\section{Introduction}
+
+Let \(I\) be an independent set of size \(m\) in an \(n\)-vertex graph \(G\).
+Suppose that \(G\) contains a larger independent set. One can replace part
+of \(I\) all at once, or change one vertex at a time and keep track of the
+smallest set visited. For example, an exchange that removes \(u\) vertices
+can be performed with a temporary loss of at most \(u\) by making all the
+deletions first. A path can do better if early additions pay for later
+deletions. We determine both costs for two constructions at the density
+given by Shearer's bound.
+
+Write \(L=\log d\), with natural logarithms throughout. Shearer~\cite{shearer}
+proved that every triangle-free graph of average degree \(d\) has an
+independent set of size at least \((1-o(1))nL/d\). A random \(d\)-regular
+graph has independence number \((2+o(1))nL/d\)~\cite{friezeluczak}.
+At each fixed degree one may require any fixed girth while retaining this
+asymptotic benchmark. Whether even a fixed improvement on the leading
+constant in Shearer's bound holds for all triangle-free graphs is open
+\cite[Problem~2.5]{morris}. The corresponding constant \(1\) in the
+Johansson--Molloy coloring bound also remains open to unconditional
+improvement. Molloy's list-coloring theorem gives the upper bound
+\((1+o(1))d/L\) at maximum degree \(d\)~\cite{molloy}. An ordinary coloring
+with \((1-c)d/L\) colors would already give an independent class of size
+at least \(nL/((1-c)d)\) on the same graph class.
+
+The path question is the threshold version of incremental optimization
+under token addition and removal. Ito, Mizuta, Nishimura and Suzuki
+\cite{ito} fix a lower bound on the sizes visited and ask for the largest
+reachable set. Coja-Oghlan and Efthymiou~\cite{coja} study the geometry of
+independent sets in \(G(n,M)\) above density \(L/d\), including clustering
+and obstructions to local search. Rahman and Vir\'ag~\cite{rahman} bound the
+density of factor-of-i.i.d.\ independent sets on the regular tree. Here the
+starting set is specified, degrees on both sides of it are fixed, and a path
+may use full knowledge of the finite graph. This allows two different costs
+to be measured on the same instance.
+
+\subsection{The two thresholds}
+
+Write \(B=V(G)\setminus I\). For \(v\in B\) and \(U\subseteq I\), put
+\[
+ R_v=N(v)\cap I,\qquad S(U)=\{v\in B:R_v\subseteq U\},\qquad
+ \M(u)=\max_{\substack{U\subseteq I\\|U|=u}}\alpha(G[S(U)]) .
+\]
+Thus \(\M(u)\) is the largest number of mutually independent vertices made
+available by deleting exactly \(u\) vertices of \(I\). The \emph{direct
+improving exchange radius} is
+\[
+ \RR(I)=\min_{\substack{J\ \mathrm{independent}\\ |J|>m}} |I\setminus J|
+       =\min\{u:\M(u)>u\}.
+\]
+A path \(\mathcal P=(J_0,\ldots,J_t)\) starts at \(J_0=I\), ends at a set
+of size greater than \(m\), and consists of independent sets with
+\(|J_i\triangle J_{i+1}|=1\). Its depth is \(m-\min_i|J_i|\). Write
+\(\DD(I)\) for the minimum of this depth over such paths. Both minima are
+taken as \(+\infty\) if \(I\) is maximum. For a nonmaximum \(I\),
+\(\DD(I)\le\RR(I)\) by the deletion-first path.
+
+\begin{theorem}[Bipartite residual graph]\label{thm:bip}
+For every \(\eps>0\), every sufficiently large integer \(d\), and every
+integer \(g\ge3\), there are arbitrarily large finite simple \(d\)-regular
+graphs \(G\) of girth at least \(g\) with an independent set \(I\) such that,
+for \(r=\lceil\log d\rceil\),
+\[
+ \frac mn=\frac r{d+r},\qquad
+ \alpha(G)\ge\frac{n-m}{2},\qquad
+ \left|\frac{\RR(I)}m-e^{-1}\right|<\eps,\qquad
+ \left|\frac{\DD(I)}m-e^{-1}\right|<\eps .
+\]
+The graph \(G[B]\) is regular and bipartite with equal parts. Each vertex
+of \(B\) has \(r\) neighbors in \(I\).
+\end{theorem}
+
+Let \(p_*\) solve \(1+\log p=p/2\) in \((0,1)\). The function
+\(1+\log p-p/2\) is strictly increasing there, is negative at \(e^{-1}\),
+and has value \(1/2\) at \(1\). In particular \(p_*=0.4639219059\ldots\)
+exceeds \(e^{-1}=0.3678794411\ldots\). Put \(x_+=\max\{x,0\}\).
+
+\begin{theorem}[Regular residual graph]\label{thm:reg}
+For every \(\eps>0\), every sufficiently large integer \(d\), and every
+integer \(g\ge3\), there are arbitrarily large finite simple \(d\)-regular
+graphs \(G\) of girth at least \(g\) with an independent set \(I\),
+\(m/n=r/(d+r)\), such that
+\[
+ \left|\frac{\alpha(G)}{nL/d}-2\right|<\eps,\qquad
+ \left|\frac{\RR(I)}m-p_*\right|<\eps,\qquad
+ \left|\frac{\DD(I)}m-e^{-1}\right|<\eps .
+\]
+Every \(v\in B\) has \(r=\lceil L\rceil\) neighbors in \(I\).
+Every independent \(J\ne I\) with \(|J|\ge m\) satisfies
+\(|I\setminus J|>(p_*-\eps)m\).
+For any prescribed finite set of fractions \(p\in(0,1]\), the same graphs
+can be chosen, for sufficiently large \(d\) depending also on these
+fractions, to satisfy at each of them
+\begin{equation}\label{eq:profile}
+ \left|\,\frac{\M(\lfloor pm\rfloor)}m-2(1+\log p)_+\,\right|<\eps .
+\end{equation}
+\end{theorem}
+
+In both theorems \(m/(nL/d)\to1\). The order tends to infinity through
+admissible values at fixed \(d,g\), before \(d\) tends to infinity. A
+statement with error \(o(1)\) in the random constructions means that at
+each fixed positive tolerance and all sufficiently large fixed \(d\) the
+probability of meeting the tolerance tends to one with the order. The
+required order may depend on \(g\), even if \(g\) is chosen as a function of
+\(d\). Formula~\eqref{eq:profile} is a pointwise asymptotic. Its graph first
+rises above zero at \(e^{-1}\) and crosses the line of slope one at \(p_*\).
+Only the second crossing immediately supplies a direct improvement.
+To realize the first threshold as a path depth requires compatible choices
+of replacements, as the gap in Figure~\ref{fig:profile} illustrates.
+
+\begin{figure}[htbp]
+\centering
+\begin{minipage}{.55\linewidth}
+\centering
+\begin{tikzpicture}[x=6.25cm,y=1.40cm,font=\small]
+  \draw[->] (0,0) -- (1.075,0) node[right] {\(p\)};
+  \draw[->] (0,0) -- (0,2.22) node[above] {\(\beta\)};
+  \draw[gray,densely dotted] (.463922,0) -- (.463922,.463922);
+  \draw[densely dashed] (0,0) -- (1,1);
+  \draw[very thick,blue!45!black] (0,0) -- (.3678794,0);
+  \draw[very thick,blue!45!black,domain=.3678794:1,samples=65]
+    plot (\x,{2*(1+ln(\x))});
+  \foreach \y in {1,2} {
+    \draw (0,\y) -- ++(-.012,0) node[left] {\(\y\)}; }
+  \draw (1,0) -- ++(0,-.045) node[below] {\(1\)};
+  \node[below left] at (0,0) {\(0\)};
+  \fill[blue!45!black] (.3678794,0) circle (1.5pt);
+  \fill[blue!45!black] (.463922,.463922) circle (1.5pt);
+  \node[below left,inner sep=2pt] at (.3678794,0) {\(e^{-1}\)};
+  \node[below,inner sep=2pt] at (.463922,0) {\(p_*\)};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}{.40\linewidth}
+\caption{Limiting independent replacements per plant vertex (solid) and the
+fraction deleted (dashed). Between \(e^{-1}\) and \(p_*\) one can find
+a linear number of replacements, yet every single exchange at that
+fraction leaves a deficit.}
+\label{fig:profile}
+\end{minipage}
+\end{figure}
+
+\section{Proofs of the exchange and path-depth thresholds}
+
+\subsection{Incidence, girth, and the bipartite construction}
+
+Take disjoint labeled sets \(I,B\) of sizes \(m,b\), with \(b=dm/r\) even
+and \(n=m+b\). A uniformly random bijection matches \(d\) stubs at each
+vertex of \(I\) to \(r\) stubs at each vertex of \(B\). Put \(D=d-r\).
+Independently, use \(D\) further stubs at each vertex of \(B\). For
+Theorem~\ref{thm:bip}, match these across a fixed partition of \(B\) into
+two equal parts by a uniform bijection. For Theorem~\ref{thm:reg}, pair
+all \(Db\) stubs uniformly. Arbitrarily large admissible \(m\) exist, for
+example all even multiples of \(r\). An independent set in a pairing
+contains no looped vertex.
+
+\begin{lemma}[Conditioning on girth]\label{lem:girth}
+For either construction, at each fixed \(d,g\) the probability of
+simplicity and girth at least \(g\) has a strictly positive limit.
+\end{lemma}
+\begin{proof}
+Count unoriented cycles of lengths \(1,\ldots,g-1\), including loops and
+unordered pairs of parallel edges. Refine each length into finitely many
+types according to its vertex parts and matching pools. For a specified
+cycle of length \(j\), counting vertex and stub choices uses a product of
+falling factorials of the part sizes and constants depending on the
+degrees. The probability of its prescribed pairs is the reciprocal of a
+product of \(j\) factors, each linear in \(m\) up to a bounded additive
+term. In a bijection these factors decrease by one per exposed pair, and
+in an ordinary pairing they decrease by two. Dividing by the fixed number
+of representations of a cycle of this type gives a limiting mean
+\(\lambda_t\ge0\).
+
+In a joint factorial moment, disjoint cycles contribute the product of
+their limiting means. Exposing a bounded number of their pairs changes
+each subsequent denominator by a relative \(O_{d,g}(1/m)\). A connected
+union of overlapping distinct cycles has more edges than vertices.
+A pattern with \(v\) vertices and \(e\) pairs contributes \(O(m^{v-e})\),
+so all terms with an overlap vanish. These are the joint factorial
+moments of independent Poisson variables. The probability in question
+therefore tends to \(\exp(-\sum_t\lambda_t)>0\).
+This is the short-cycle argument for regular pairings~\cite{wormald}
+applied to the specified pools.
+\end{proof}
+
+Write \((x)_k=x(x-1)\cdots(x-k+1)\). For fixed \(U\subseteq I\) of size
+\(u\) and \(A\subseteq B\) of size \(a\), sampling incidence stubs without
+replacement gives
+\begin{equation}\label{eq:inc}
+ \Prob(A\subseteq S(U))=\frac{(du)_{ra}}{(dm)_{ra}}
+ \le (u/m)^{ra},
+\end{equation}
+with the ratio read as zero if \(ra>du\). This bound is independent of
+the residual pairing. For one fixed deletion set of size \(\lfloor pm\rfloor\),
+the mean number of eligible vertices divided by \(m\) tends to
+\((d/r)p^r\) at fixed degree. Its logarithm divided by \(L\) tends to
+\(1+\log p\). This accounts for the threshold \(e^{-1}\) for a fixed
+set. A path may choose its deletions after seeing the entire graph, so
+we need control of a whole layer.
+
+\begin{lemma}[Small deletions]\label{lem:small}
+Fix \(0<q<e^{-1}\). With high probability at every sufficiently large
+fixed \(d\), \(|S(U)|<|U|\) for all \(0<|U|\le qm\). Also, for
+\(0<p<e^{-1}\) and \(\delta>0\), with high probability at sufficiently
+large fixed \(d\),
+\(\max_{|U|=\lfloor pm\rfloor}|S(U)|<\lceil\delta m\rceil\).
+\end{lemma}
+\begin{proof}
+For the first assertion use \eqref{eq:inc} with \(a=u\). The probability
+of a witness at deletion size \(u\) is at most
+\begin{equation}\label{eq:small}
+ \binom{m}{u}\binom{b}{u}(u/m)^{ru}
+ \le \left[e^2(d/r)(u/m)^{r-2}\right]^u .
+\end{equation}
+For \(u\le\sqrt m\) the bracket is \(O_d(m^{-(r-2)/2})\), whose
+geometric sum tends to zero. For \(\sqrt m<u\le qm\) it is at most
+\(e^2(d/r)q^{r-2}<1\) at sufficiently large \(d\), since its logarithm
+divided by \(L\) tends to \(1+\log q<0\). The geometric tail again tends
+to zero. For the second assertion take \(a=\lceil\delta m\rceil\).
+The bound \(2^m(eb/a)^a p^{ra}\) has logarithm divided by \(mL\) at most
+\(\delta(1+\log p)+o(1)<0\) in the stated limits.
+\end{proof}
+
+For any fixed \(0<p<q<e^{-1}\), every improving path ends with more
+than \(qm\) plant vertices missing, by Lemma~\ref{lem:small} and
+\(S(\varnothing)=\varnothing\). The number missing changes by at most one per
+move, so the path visits the layer \(u=\lfloor pm\rfloor\). There it
+contains at most \(m-u+\lceil\delta m\rceil\) vertices. Consequently
+\(\DD(I)/m\ge p-\delta-O(1/m)\) in both constructions. We can take \(p\)
+arbitrarily close to \(e^{-1}\) and \(\delta\) arbitrarily small.
+
+\begin{proof}[Completion of Theorem~\ref{thm:bip}]
+Each residual part is independent. In a simple realization choose a
+uniform \(u=\lfloor pm\rfloor\) subset of \(I\), with \(e^{-1}<p<1\).
+The expected number of eligible vertices in one fixed part is
+\((b/2)(u)_r/(m)_r\), since every blocker set has size \(r\).
+Dividing by \(u\) and letting \(m\) grow gives \((d/(2r))p^{r-1}\).
+The logarithm of this quantity divided by \(L\) tends to \(1+\log p>0\).
+Some \(U\) thus frees more than \(u\) mutually independent vertices.
+Deleting \(U\) and adding these vertices gives
+\(\DD(I)\le\RR(I)\le u\). The layer lower bound survives
+Lemma~\ref{lem:girth}, and \(p\) can decrease to \(e^{-1}\).
+\end{proof}
+
+\subsection{Counting independent replacements in the regular residual graph}
+\label{sec:counting}
+
+In the second construction fix \(A\subseteq B\) with \(a=|A|\le b/2\).
+Expose partners for its \(Da\) stubs. After \(t\) successful exposures
+to the outside, the probability of a partner inside is
+\((Da-t-1)/(Db-2t-1)\ge(Da-t-1)/(Db)\). Multiplying the complementary
+probabilities and using \(1-x\le e^{-x}\) gives
+\begin{equation}\label{eq:pair}
+ \Prob(A\text{ is independent})\le
+ \exp\!\left(-\frac{Da(Da-1)}{2Db}\right).
+\end{equation}
+All the applications below have \(a=O(m)\) and \(b/m=d/r\to\infty\).
+
+For \(a=u\), multiply \eqref{eq:small} by \eqref{eq:pair}. Writing
+\(p=u/m\), the log bound per removed vertex is
+\[
+ \log(e^2d/r)+(r-2)\log p-\frac{Dr}{2d}\,p+\frac1{2b}.
+\]
+After division by \(L\) it tends to \(1+\log p-p/2\), uniformly for \(p\)
+in compact subintervals of \((0,1]\). For fixed \(q<e^{-1}\) and
+\(q\le p\le p_*-\eps\) the limit is strictly negative, if the interval
+is nonempty. Summation over \(u\), with Lemma~\ref{lem:small} below \(qm\),
+excludes every distinct \(J\) of size at least \(m\) in this range of
+deletions, with high probability. In particular it proves the lower bound
+on \(\RR(I)\), including deletion sizes \(o(m)\).
+
+For fixed \(0<p\le1\) and \(\beta>0\), take \(u=\lfloor pm\rfloor\)
+and \(a=\lceil\beta m\rceil\). The expected number of eligible independent
+pairs \((U,A)\) is at most \(\binom{m}{u}\binom{b}{a}p^{ra}\) times
+the exponential factor in \eqref{eq:pair}. Since \(Dm/b=Dr/d\sim L\), its
+logarithm divided by \(mL\) is at most
+\begin{equation}\label{eq:rate}
+ \beta(1+\log p)-\tfrac12\beta^2+o(1).
+\end{equation}
+This is strictly negative for \(\beta>2(1+\log p)_+\). Taking a subset
+of any larger proposed \(A\) proves the upper half of \eqref{eq:profile},
+also at \(p=e^{-1}\).
+
+To bound \(\alpha(G)\), count independent sets of size
+\(\lceil(2+\delta)m\rceil\), \(\delta>0\), having \(zm\) vertices in \(I\)
+and \(\beta m\) vertices in \(B\). There are at most \(2^m(eb/(\beta m))^{\beta m}\)
+choices. The incidence avoidance factor is at most
+\((1-z)^{r\beta m}\le e^{-zr\beta m}\), and the residual factor is bounded
+by \eqref{eq:pair}. Uniformly for \(0\le z\le1\), the normalized log
+bound is \(\beta(1-z)-\beta^2/2+o(1)\), with
+\(\beta=2+\delta-z+O(1/m)\). Its main term is at most
+\(-\beta(\delta+z)/2\). Summing over the \(m+1\) splits excludes this
+size. The matching lower bound will follow from the profile at \(p=1\).
+
+\subsection{A binomial coupling for a small part of the residual graph}
+\label{sec:coupling}
+
+Even for nested deletion sets, maximum independent sets in the two
+eligible subgraphs can be mutually incompatible. Replacing one optimum
+by the next could spend all the size gained at the preceding step.
+We reserve disjoint parts of a set \(Q\) for successive additions and
+couple the residual edges inside \(Q\) to independent binomial edges.
+Previously chosen vertices can then be kept while the edges incident to
+the next part are exposed.
+
+\begin{lemma}[A binomial supergraph on a small part]\label{lem:coupling}
+Let \(D=D(d)\ge1\), let \(K_B\) be a uniform \(D\)-regular pairing on
+\(b\) vertices, and fix \(Q\) of size \(s\) with \(s/b\to\theta_d>0\)
+as \(b\to\infty\), where \(\theta_d\to0\) as \(d\to\infty\).
+Fix \(\eta>0\) and put \(\pi=(1+\eta)D/b\). For every sufficiently large
+fixed \(d\), one can couple \(K_B\) with \(H\sim G(s,\pi)\) on \(Q\)
+and a random set \(E\subseteq Q\) of size \(O_{\mathbb P}(1)\) as
+\(b\to\infty\), so that with high probability \(K_B[Q\setminus E]\)
+has no loops and all its edges belong to \(H\), ignoring multiplicities.
+The construction can be made independently of the incidence matching.
+\end{lemma}
+
+\begin{proof}
+Let \(K\) count internal pairs among the \(Ds\) stubs at \(Q\). Then
+\[
+ \E K=\frac{Ds(Ds-1)}{2(Db-1)}\sim\mu,\qquad
+ \mu=\frac{Ds^2}{2b},\qquad \Var K=O_d(b).
+\]
+Indeed, the sum of individual indicator variances is \(O_d(b)\).
+Indicators of distinct pairs sharing a stub have nonpositive covariance.
+For disjoint pairs the covariance is
+\(1/((Db-1)(Db-3))-1/(Db-1)^2=O_d(b^{-3})\), and there are
+\(O_d(b^4)\) ordered choices. Since \(\mu\) grows linearly in \(b\) at
+fixed \(d\), \(K/\mu\to1\) in probability.
+
+Sample \(K\) with this law. Conditional on \(K\), all \(K\)-edge partial
+matchings of the \(Ds\) stubs are equiprobable by stub symmetry. Generate
+one from a sequence of proposals, independently of \(K\). Each proposal
+consists of two independent uniform stubs of \(Q\). Accept it if the
+stubs are distinct and both unused. The accepted pair is uniform among
+ordered distinct unused stubs. Stop accepting after \(K\) successes and
+complete the rest of the pairing according to its conditional law.
+The original pairing law is therefore exact, however many proposals
+are needed.
+
+Let \(M=\lceil(1+\eta/3)\mu\rceil\), and keep the first \(M\) proposals
+even if sampling stops early. With high probability
+\(K\le(1+\eta/8)\mu\). Before the \(K\)-th success, the chance of accepting
+the next proposal is at least
+\[
+ \left(1-\frac{2K}{Ds}\right)\left(1-\frac{2K+1}{Ds}\right).
+\]
+On this event, for \(d\) sufficiently large the bound exceeds
+\((1+\eta/8)/(1+\eta/3)\) by a positive margin, since
+\(2\mu/(Ds)=s/b\). The binomial lower-tail bound now gives at least
+\(K\) successes within \(M\) proposals with high probability. Equivalently,
+until stopping, the success indicators dominate independent Bernoulli
+trials at a fixed rate above that ratio.
+
+The vertex endpoints of these \(M\) proposals are independent uniform
+draws from \(Q\). Put in \(E\) every vertex proposed as both endpoints of
+one pair. Then \(\E|E|\le M/s=O_d(1)\). Given the number of distinct
+nonloop edges proposed, their set is uniform among edge sets of that
+size, since each nonloop proposal draws a uniform edge of the complete
+graph with replacement. Randomly order the distinct proposed edges first and
+the missing edges second, uniformly within each group. The resulting
+edge order is uniform. Independently sample
+\(T\sim\operatorname{Bin}(\binom s2,\pi)\) and take the first \(T\) edges
+in that order. This gives the required marginal for \(H\).
+As \(\E T\sim(1+\eta)\mu\), with high probability \(T\ge M\), so every
+proposed nonloop edge is present. On the intersection of the two
+high-probability events all accepted internal pairs outside \(E\) are
+covered.
+\end{proof}
+
+\subsection{Compatible additions and the proof of Theorem 2}
+\label{sec:compatible}
+
+Return to \(D=d-r\). Take \(s=\lfloor b/L\rfloor\) and split \(Q\)
+deterministically into a fixed number of equal parts, to within one vertex.
+The size of the exceptional set in Lemma~\ref{lem:coupling} is \(o(m)\)
+in probability at fixed \(d\). We choose all the replacements in \(H\)
+before removing exceptional vertices. Conditioning the choices on \(E\)
+could disclose edges in parts still to be used.
+
+\begin{lemma}[Replacements in an unused part]\label{lem:fresh}
+Fix \(0<p\le1\), \(a\ge0\), and a predetermined deletion set \(U\)
+of size \(\lfloor pm\rfloor\). Suppose \(A\), with \(|A|=am+O(1)\),
+has been selected in earlier parts using the incidence matching and
+only \(H\)-edges within or between those parts. For any fixed
+\[
+ 0<c<2\left(\frac{1+\log p}{1+\eta}-a\right)
+\]
+the next part contains, with high probability at all sufficiently large
+fixed \(d\), at least \(\lceil cm\rceil\) eligible vertices forming an
+independent set in \(H\) with no \(H\)-edge to \(A\).
+\end{lemma}
+
+\begin{proof}
+For a part of size \(s_j\), the expected number eligible is
+\(s_j(d\lfloor pm\rfloor)_r/(dm)_r\sim s_jp^r\) at fixed \(d\).
+For two vertices the inclusion probability is the analogous ratio with
+\(2r\), at most the square of the single probability. The variance is
+at most the mean. Thus the eligible count is
+\((1+o_{\mathbb P}(1))s_jp^r\). Conditional on the incidence graph and
+the history of previous parts, the unexposed edges to \(A\) thin this
+count independently with retention probability \((1-\pi)^{|A|}\).
+Internal edges of the surviving set are still independent Bernoulli
+edges of probability \(\pi\).
+
+Put \(\bar t=s_jp^r\exp(-\pi am)\). At fixed \(d\) this is linear in
+\(m\), and the surviving count divided by \(\bar t\) tends to one in
+probability. Keep the first \(t=\lfloor\bar t/2\rfloor\) survivors in a
+fixed vertex order, which is possible with high probability. Their
+induced graph has law \(G(t,\pi)\). Its mean-degree parameter \(k=t\pi\)
+satisfies
+\begin{equation}\label{eq:k}
+ \frac{\log k}{L}=1+\log p-(1+\eta)a+o(1),
+ \qquad \frac{\pi m}{L}=(1+\eta)\frac{Dr}{dL}\longrightarrow1+\eta .
+\end{equation}
+Indeed, \(s_j=\Theta(b/L)\), \(r/L\to1\), and the fixed factor \(1/2\)
+costs only \(O(1)\) in \(\log k\). Under the hypothesis on \(c\) the
+right side of the first estimate stays positive. Frieze's binomial
+random-graph theorem~\cite{frieze}, for large \(k=t\pi=o(t)\), gives
+an independent set of size at least \((2-o_k(1))\log k/\pi\) with high
+probability. Here \(k\) has a finite limit at each fixed \(d\), and
+these limits grow with \(d\). Dividing by \(m\) in \eqref{eq:k} gives
+the stated strict margin. On a sequence of successful earlier stages
+the conditional edge argument uses only their exposed history.
+\end{proof}
+
+For a fixed \(p>e^{-1}\), choose one fixed deletion set, and apply
+Lemma~\ref{lem:fresh} with \(a=0\). Remove \(E\) from the resulting
+independent set. Taking \(\eta\) sufficiently small gives the lower
+bound in \eqref{eq:profile} to any fixed accuracy. For \(p\le e^{-1}\)
+the lower bound is zero. The upper bound follows from \eqref{eq:rate},
+and a union bound handles a fixed finite list. At \(p=1\) this gives
+\(\alpha(G)\ge(2-o(1))m\). For any \(p>p_*\) the lower profile exceeds
+\(p\), so an improving direct exchange exists at that layer. Combined
+with the exclusions in Section~\ref{sec:counting}, this proves
+the assertion about \(\RR(I)\).
+
+\begin{proof}[Construction of a path attaining the depth in Theorem~\ref{thm:reg}]
+Choose \(s_0>e^{-1}\) as close as desired to \(e^{-1}\), with \(s_0<1\).
+For \(p\in[s_0,1]\), the function \(1+\log p-(p-s_0)\) has minimum
+\(1+\log s_0>0\). Hence we may choose \(\eta>0\) so small that
+\[
+ c_0=\min_{s_0\le p\le1}
+ 2\left(\frac{1+\log p}{1+\eta}-(p-s_0)\right)>0,
+ \qquad \frac2{1+\eta}-(1-s_0)>1 .
+\]
+Take \(N\) with \(h=(1-s_0)/N<c_0\), let \(p_j=s_0+jh\), and reserve
+\(N+1\) parts. Fix an order of \(I\), and use its initial segments as
+deletion sets. First remove the first \(u_0=\lfloor s_0m\rfloor\)
+vertices. At step \(j<N\), exactly \(u_j=\lfloor p_jm\rfloor\) have
+been deleted and \(u_j-u_0\) outside vertices have been added. The
+lemma allows \(u_{j+1}-u_j\) new compatible vertices in the next part,
+since this count is \(hm+O(1)\) and \(h<c_0\). Add them one at a time
+and then delete the next \(u_{j+1}-u_j\) plant vertices. Choose each
+set by a fixed ordering among admissible choices in its own part.
+During these moves the size never falls below \(m-u_0\).
+
+At \(p_N=1\) the outside set has size \(m-u_0\). By a final use of
+Lemma~\ref{lem:fresh}, its size can be brought above \((1+\delta)m\)
+for some \(\delta>0\), since the total attainable coefficient approaches
+\(2/(1+\eta)-(1-s_0)>1\) from below. There are finitely many steps,
+each with a strict margin. Now remove all vertices of \(E\) from each
+state and suppress repeated states. The resulting single-vertex path
+in \(G\) only deletes vertices of \(I\) and adds vertices of \(B\).
+It starts at \(I\), ends larger than \(I\), and has depth at most
+\(u_0+|E|\), with high probability. Lemma~\ref{lem:small} gives the
+matching lower bound. All events used to obtain properties of \((G,I)\)
+hold before conditioning with probability tending to one at the stated
+accuracy. Lemma~\ref{lem:girth} therefore gives the same conclusions
+at every prescribed girth.
+\end{proof}
+
+The marked universal cover illustrates the role of finiteness here.
+For any nonempty finite set \(A\) of outside vertices in that tree, the
+incidence graph on \(A\) and its plant neighbors is a forest with
+\(r|A|\) edges. Hence \(|N(A)\cap I|\ge(r-1)|A|+1\). This calculation
+excludes finite improving exchanges in the tree for \(r\ge2\), while
+the thresholds above quantify the size of an improvement in its finite
+regular counterparts.
+
+\section{What random deletion says about a maximum set}
+
+For a maximum independent set \(I\), every \(U\subseteq I\) satisfies
+\(\alpha(G[S(U)])\le |U|\). Conversely, these inequalities imply
+maximality in cardinality, since any independent \(J\) has
+\(J\setminus I\subseteq S(I\setminus J)\). In particular every outside
+vertex has a neighbor in \(I\). If the graph is triangle-free, two vertices
+having the same unique neighbor \(u\) in \(I\) could replace \(u\).
+For larger neighborhood sizes the following averaged version of the
+exchange test gives a quantitative restriction.
+
+We use Shearer's average-degree function~\cite{shearer},
+\begin{equation}\label{eq:shearer}
+ f(x)=\frac{x\log x-x+1}{(x-1)^2}
+     =\int_0^1\frac{1-t}{1-t+xt}\,\dd t,\qquad
+ f(0)=1,\quad f(1)=\tfrac12 .
+\end{equation}
+It is decreasing and convex on \(x\ge0\), as is seen from the integral.
+Every nonempty triangle-free graph \(H\) has
+\(\alpha(H)\ge |V(H)| f(2|E(H)|/|V(H)|)\).
+
+\begin{theorem}[Random deletion from a maximum set]\label{thm:delete}
+Let \(I\) be a maximum independent set of size \(m\) in a finite
+triangle-free graph. For any integer \(r\ge1\), any nonempty
+\(T\subseteq\{v\in B:|R_v|\le r\}\), and every \(0<p\le1\),
+\begin{equation}\label{eq:delete}
+ m\ge |T|p^{r-1}f(D_Tp^r),\qquad
+ D_T=\frac{2|E(G[T])|}{|T|}.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Delete each vertex of \(I\) independently with probability \(p\), giving
+\(U\). A vertex \(v\in T\) is eligible with probability \(p^{|R_v|}\).
+Keep it when eligible with a further independent probability
+\(p^{r-|R_v|}\). Write \(W\) for the resulting set. Each vertex belongs
+to \(W\) with probability \(p^r\). If \(vw\) is an edge in \(G[T]\),
+then \(R_v\cap R_w=\varnothing\) by triangle-freeness. The two endpoint
+inclusion events are thus independent, giving
+\[
+ \E|W|=|T|p^r,\qquad \E[2|E(G[W])|]=|T|D_Tp^{2r}.
+\]
+On nonempty samples apply \eqref{eq:shearer} to \(G[W]\). Jensen's
+inequality for the probability law biased by \(|W|\) gives
+\[
+ \E\alpha(G[W])\ge \E|W|\,
+ f\!\left(\frac{\E[2|E(G[W])|]}{\E|W|}\right)
+ =|T|p^r f(D_Tp^r).
+\]
+Empty samples contribute zero. Since \(W\subseteq S(U)\), maximality
+in cardinality gives \(\alpha(G[W])\le |U|\) in every sample.
+Taking expectations and dividing by \(p\) proves \eqref{eq:delete}.
+\end{proof}
+
+There is also a version retaining the full neighborhood counts. For
+\(B\ne\varnothing\), omit the extra thinning and put
+\[
+ V_p=\sum_{v\in B}p^{|R_v|},\qquad
+ A_p=2\sum_{vw\in E(G[B])}p^{|R_v|+|R_w|}.
+\]
+The same weighted Jensen inequality gives \(pm\ge V_p f(A_p/V_p)\).
+The thinning in Theorem~\ref{thm:delete} lets one use the ordinary
+average degree of any chosen tail.
+
+\begin{corollary}[Few neighbors in a maximum independent set]\label{cor:tail}
+Suppose \(\Delta(G)\le d\) and \(\alpha(G)\le(C+o(1))nL/d\) along a
+sequence of triangle-free graphs with \(d\to\infty\). For every maximum
+independent set \(I\) and every fixed \(0<a<1\),
+\[
+ \frac1n\big|\{v\notin I: |N(v)\cap I|\le aL\}\big|
+ \le (C+o(1))\,\frac{e^{\,1-1/a}}a .
+\]
+In particular the coefficient for \(a=1/4\) and \(C=1\) is
+\(4e^{-3}=0.199148\ldots\).
+\end{corollary}
+\begin{proof}
+Use \(r=\lfloor aL\rfloor\), take the whole indicated tail for \(T\),
+and use \(D_T\le d\) in \eqref{eq:delete}. The empty tail is immediate.
+For fixed \(p\) with \(1+a\log p>0\),
+\(dp^r=d^{1+a\log p+o(1)}\), so
+\[
+ p^{r-1}f(dp^r)=(1+a\log p+o(1))\frac{L}{dp}.
+\]
+The factor \((1+a\log p)/p\) is maximized at \(p=\exp(1-1/a)\),
+where \(1+a\log p=a\). This gives the claim.
+\end{proof}
+
+The coefficient is optimized for this substitution into
+Theorem~\ref{thm:delete}. Attainment by maximum sets is a separate extremal
+question. For a fixed integer \(r\), choosing \(p=d^{-1/r}\) instead gives
+\(|T|\le2m d^{1-1/r}\). For \(r=1\) taking \(p\downarrow0\) gives
+\(|T|\le m\).
+
+The equitable incidence in Section~2 shows how much the average over all
+outside vertices can lose. At \(T=B\) the ratio of the right side
+of \eqref{eq:delete} to \(m\), evaluated on that incidence, is
+\[
+ H_d(p)=\frac dr p^{r-1}f((d-r)p^r)
+ \longrightarrow \frac{(1+\log p)_+}{p},\qquad 0<p\le1 .
+\]
+For \(p>e^{-1}\) use \(xf(x)=\log x-1+o(1)\) as \(x\to\infty\).
+For \(p<e^{-1}\) use \(f\le1\). At equality, \((d-r)p^r\le1\) and the
+prefactor is \(O(1/L)\). Even allowing \(p\) to depend on \(d\) gives
+\(\sup_{0<p\le1}H_d(p)\to1\). Indeed \(xf(x)\le\log(1+x)\) follows
+by bounding the integrand of \(xf(x)\) by \(x/(1+xt)\).
+Along \(p_d\to p>0\) this bounds the limsup by \((1+\log p)_+/p\le1\).
+If \(p_d\to0\), then \((d/r)p_d^{r-1}\to0\), and \(H_d(1)\to1\).
+The planted sets in our constructions pass this one averaged test to
+leading order even though each admits an improving exchange. A targeted
+\(T\), such as an independent residual part, retains additional information.
+
+\section{Independence polynomials and a zero-free criterion}
+
+For a graph \(G\) of order \(n\), let \(i_k(G)\) count its independent
+\(k\)-sets and let \(Z_G(w)=\sum_k i_k(G)w^k\). At real activity
+\(\lambda>0\), give an independent set \(X\) probability
+\(\lambda^{|X|}/Z_G(\lambda)\). Its pressure and occupation density are
+\[
+ F_G(\lambda)=\frac1n\log Z_G(\lambda),\qquad
+ \rho_G(\lambda)=\frac{\E_\lambda |X|}{n}
+                 =\frac{\lambda Z'_G(\lambda)}{nZ_G(\lambda)}.
+\]
+For a fixed graph \(\rho_G(\lambda)\to\alpha(G)/n\) as
+\(\lambda\to\infty\), by the leading coefficient. At a prescribed activity
+in a sequence of graphs the distance to that limit can depend on the graph.
+
+\subsection{Continuation from the regular tree}
+
+For \(d\ge2\), let \(x_d(\lambda)\) be the unique \(x\in(0,1/2)\) with
+\begin{equation}\label{eq:activity}
+ \lambda=\frac{x(1-x)^{d-1}}{(1-2x)^d},\qquad x_d(0)=0 .
+\end{equation}
+This is the homogeneous occupation on the \(d\)-regular tree.
+Correlation decay gives tree pressure formulas at small activity
+\cite{bandyo}. The following sufficient condition instead concerns the
+location of zeros on the way from zero to a specified positive activity.
+
+\begin{theorem}[Conditional zero-free criterion]\label{thm:zeros}
+Fix \(d\ge2\), \(\lambda_0>0\), and finite \(d\)-regular graphs
+\(G_j\) of girth tending to infinity. Suppose that a single open
+neighborhood of \([0,\lambda_0]\) in \(\mathbb C\) is free of zeros
+of \(Z_{G_j}\) for every \(j\). Then
+\(\rho_{G_j}(\lambda)\to x_d(\lambda)\) uniformly on this interval.
+For every fixed \(\gamma\ge0\), if the hypothesis holds at
+\(\lambda_0=d^\gamma\) for each sufficiently large \(d\), then
+\[
+ \liminf_{j\to\infty}\frac{\alpha(G_j)}{|V(G_j)|}
+ \ \ge\ x_d(d^\gamma)=(1+\gamma+o_d(1))\frac{\log d}{d}.
+\]
+The neighborhood may depend on \(d,\lambda_0\), and the graph sequence.
+\end{theorem}
+
+For a single finite graph, positivity on the interval already gives a
+zero-free neighborhood by compactness. The hypothesis requires a positive
+width common to the whole sequence at fixed degree.
+
+\begin{proof}
+On the component \(\Omega\) containing \([0,\lambda_0]\), the normalized
+logarithmic derivatives
+\[
+ H_j(w)=\frac{Z'_{G_j}(w)}{|V(G_j)| Z_{G_j}(w)}
+       =\frac1{|V(G_j)|}\sum_{\zeta:Z_{G_j}(\zeta)=0}\frac1{w-\zeta}
+\]
+are locally bounded by the reciprocal distance to the complement of
+\(\Omega\), counting roots with multiplicity. Montel's theorem therefore
+gives a locally uniformly convergent further subsequence of every
+subsequence. To identify its limit, it suffices to compute the Taylor
+coefficients at zero.
+
+For a vertex \(v\) in a graph \(K\), its occupation odds are
+\(R_{K,v}=wZ_{K-N[v]}(w)/Z_{K-v}(w)\), interpreted near zero.
+Order its neighbors as \(v_1,\ldots,v_j\), and put
+\(K_i=K-v-\{v_1,\ldots,v_{i-1}\}\). Telescoping the deletion recurrence gives
+\[
+ R_{K,v}=w\prod_{i=1}^j (1+R_{K_i,v_i})^{-1}.
+\]
+All odds series have zero constant term. If the child odds are known
+modulo \(w^k\), their parent's odds are known modulo \(w^{k+1}\).
+Consequently a fixed coefficient at the root uses only a bounded-depth
+recursion. When that ball is a tree, deleted earlier siblings do not
+enter the other branches within the required depth. As the girth grows,
+the coefficients of every root occupation agree to any fixed order with
+those of the regular tree. Averaging over roots gives \(wH_j(w)\).
+
+On the tree a branch has odds \(R=w/(1+R)^{d-1}\). The odds at the
+degree-\(d\) root are \(z=R/(1+R)\), so \(z=w(1-z)^d\) and the root
+occupation is \(x=z/(1+z)\). This gives \eqref{eq:activity}.
+The map \(z\mapsto z/(1-z)^d\) has strictly positive derivative for
+\(0\le z<1\), so its local inverse continues analytically along the
+positive interval. By the identity theorem along overlapping discs,
+every subsequential limit agrees there with this branch. Local uniform
+convergence gives uniform convergence on the compact interval. Finally,
+at \(x=tL/d\) with fixed \(t>0\), the logarithm of the right side of
+\eqref{eq:activity} is \((t-1+o(1))L\). Monotonicity brackets
+\(x_d(d^\gamma)\) between the values for \(t=1+\gamma\pm\delta\), for
+each sufficiently small \(\delta>0\). The inequality follows from
+\(\rho_G\le\alpha(G)/n\).
+\end{proof}
+
+Integration of \(H_j\) from zero also gives convergence to the
+homogeneous tree pressure
+\begin{equation}\label{eq:treepressure}
+ \Phi_d(\lambda)=(d-1)\log(1-x)-\tfrac d2\log(1-2x),
+ \qquad x=x_d(\lambda).
+\end{equation}
+Indeed it vanishes at zero and its derivative with respect to
+\(\log\lambda\) is \(x\). A sequence with
+\(\limsup_j\alpha(G_j)/|V(G_j)|<x_d(\lambda_0)\) must have zeros
+approaching the segment, since a subsequence with a positive uniform
+distance would contradict Theorem~\ref{thm:zeros}. Nearby zeros also
+occur in graphs with large independent sets. Take bipartite
+\(d\)-regular graphs of growing girth at fixed \(d>2\), obtainable by
+the bipartite pairing argument of Lemma~\ref{lem:girth}. Their
+independence density is \(1/2\) by regularity, and one side alone
+gives \(F_G(\lambda)\ge\tfrac12\log(1+\lambda)\). Equations
+\eqref{eq:activity} and \eqref{eq:treepressure} give
+\(\Phi_d(\lambda)=\tfrac12\log\lambda+(1-d/2)\log2+o_\lambda(1)\).
+For a sufficiently large fixed endpoint the two pressure bounds are
+incompatible with a uniform zero-free neighborhood.
+
+\subsection{Three fugacity regimes in the random regular graph}
+
+The uniform random simple \(d\)-regular graph provides a comparison
+in which the leading pressure can be found on both sides of \(\lambda=d\).
+The following computation uses the coupling of Section~\ref{sec:coupling}
+and classical independence estimates. For fixed \(d\), Chen, Wang and
+Zhang~\cite[Theorems 1.2 and 4.1]{chen} give a stronger random-regular
+zero-free and pressure result in the interior of the replica-symmetric
+range, whose upper endpoint in the tree occupation parameter is
+\((2+o(1))L/d\).
+
+\begin{proposition}\label{prop:pressure}
+Let \(G\) be uniform among simple \(d\)-regular graphs on \(n\) vertices
+with \(dn\) even. For each fixed \(\gamma\ge0\) the leading coefficients
+in the following table hold in probability, with \(n\) first and \(d\)
+second. The same statement holds conditional on any prescribed fixed girth
+lower bound.
+\[
+ \begin{array}{lcc}
+ \toprule
+ & F_G(d^\gamma)/(L^2/d) & \Phi_d(d^\gamma)/(L^2/d)\\
+ \midrule
+ 0\le\gamma<1 &(1+\gamma)^2/2+o(1)&(1+\gamma)^2/2+o(1)\\
+ \gamma=1 &2+o(1)&2+o(1)\\
+ \gamma>1 &2\gamma+o(1)&(1+\gamma)^2/2+o(1)\\
+ \bottomrule
+ \end{array}
+\]
+\end{proposition}
+
+\begin{proof}
+In the \(d\)-regular pairing on \(n\) vertices, choose \(k\) marked
+vertices and match their \(dk\) stubs injectively to outside stubs,
+then pair the rest. Dividing by the total number of pairings gives
+\[
+ \E i_k=\binom{n}{k}
+ \frac{(d(n-k))!\,(dn/2)!\,2^{dk}}
+ {(d(n-2k)/2)!\,(dn)!},\qquad 0\le k\le n/2 .
+\]
+For \(k>n/2\) the expectation is zero. With \(x=k/n\) and
+\(h(x)=-x\log x-(1-x)\log(1-x)\), Stirling's formula gives
+\(n^{-1}\log\E i_k=s_d(x)+O_d(\log n/n)\), uniformly in \(k\), where
+\[
+ s_d(x)=h(x)+d\big[(1-x)\log(1-x)
+                   -\tfrac12(1-2x)\log(1-2x)\big]
+\]
+and \(0\log0=0\). The strictly concave function \(s_d(x)+x\log\lambda\)
+has its maximum at \eqref{eq:activity}. Substitution there gives
+\(\Phi_d(\lambda)\). At \(x=tL/d\),
+\[
+ s_d(tL/d)=\big(t-t^2/2+o(1)\big)L^2/d
+\]
+uniformly for \(t\) in compact subintervals of \((0,\infty)\).
+Since the maximizing \(t\to1+\gamma\), summing the first moments gives
+the tree column and Markov's inequality gives the corresponding upper
+bound on \(F_G\). Simplicity and any fixed girth bound have asymptotically
+positive probability at fixed \(d\), so high-probability estimates
+transfer to the conditioned graph.
+
+For a lower bound at \(0\le\gamma<1\), we first show that for every
+fixed \(0<s<2\), \(k=\lfloor snL/d\rfloor\) satisfies
+\begin{equation}\label{eq:coefficient}
+ \frac{\log i_k(G)}{nL^2/d}=s-s^2/2+o(1)
+\end{equation}
+in probability. The upper bound follows from the same first moment.
+Fix \(0<\xi<1-s/2\), let \(\tau=d^{-(1-s/2-\xi)}\), and independently
+restrict the pairing to a uniform set \(T\) of \(\ell=\lfloor\tau n\rfloor\)
+vertices. Lemma~\ref{lem:coupling} applies with \(b=n\), \(D=d\), and
+\(\theta_d=\tau\). The binomial supergraph on \(T\) has edge probability
+\((1+\eta)d/n\) and mean-degree parameter asymptotic at fixed \(d\)
+to \((1+\eta)d^{s/2+\xi}\). By Frieze's theorem~\cite{frieze} it has
+an independent set of size at least
+\[
+ \left(\frac{s+2\xi}{1+\eta}-o(1)\right)\frac{nL}{d}.
+\]
+Choose \(\eta>0\) so that the coefficient exceeds \(s\) by a fixed margin.
+Discarding the \(O_{\mathbb P}(1)\) exceptional vertices leaves an
+independent \(k\)-set in \(G[T]\) with high probability.
+
+The joint failure probability tends to zero. Thus with high probability
+over \(G\) the success probability over \(T\) is at least \(1/2\). For
+each such graph double counting gives
+\[
+ \tfrac12\le\Prob_T(i_k(G[T])>0)
+ \le \E_T i_k(G[T])=i_k(G)\frac{(\ell)_k}{(n)_k}\le i_k(G)\tau^k .
+\]
+This yields the lower coefficient \(s(1-s/2-\xi)\). Taking \(\xi\)
+arbitrarily small proves \eqref{eq:coefficient}. For \(s=1+\gamma<2\),
+the single term \(i_k(G)\,d^{\gamma k}\) gives the first
+row's lower bound.
+
+Finally, \(Z_G(\lambda)\ge(1+\lambda)^{\alpha(G)}\) by counting subsets
+of one maximum set. The random regular independence theorem
+\cite{friezeluczak} gives the lower bound \(2+o(1)\) at \(\gamma=1\)
+and \(2\gamma+o(1)\) at \(\gamma>1\), also on conditioning at fixed
+girth. For \(\gamma>1\) the inequality
+\(\log Z_G(d^\gamma)\le\log Z_G(d)+(\gamma-1)L\alpha(G)\)
+gives the matching upper bound.
+\end{proof}
+
+On an arbitrary triangle-free graph of maximum degree \(d\), the
+activity-one results of Davies, Jenssen, Perkins and Roberts~\cite{davies}
+give \(\rho_G(1)\ge(1-o(1))L/d\) and
+\(F_G(1)\ge(1/2-o(1))L^2/d\). Since
+\(\dd\rho_G(e^t)/\dd t=\Var_{e^t}(|X|)/n\ge0\), integration gives
+\(F_G(d^\gamma)\ge(1/2+\gamma-o(1))L^2/d\). A uniform increment
+\(F_G(d^\gamma)-F_G(1)\ge(1+c)\gamma L^2/d\) at fixed \(c,\gamma>0\)
+would improve the independence constant, since the integrand is at most
+\(\alpha(G)/n\). The random-regular coefficient estimate uses randomness
+of the restricted graph precisely where a deterministic bound would be
+needed for this conclusion.
+
+\subsection{What finite root moments detect}
+
+There is a simple way to preserve the beginning of the independence
+polynomial while changing its degree substantially. Compare two disjoint
+copies of \(G\) with the bipartite double cover \(\widetilde G=G\times K_2\).
+In either graph record the set \(S\) of occupied base vertices and the
+subset \(D'\subseteq S\) occupied in both layers. Vertices of \(D'\) must
+be isolated in \(G[S]\). On \(T=S\setminus D'\), a layer assignment in the
+cover is constant on each component of \(G[T]\). In the disjoint copies
+the assignment must give a proper two-coloring. Both counts equal
+\(2^{\kappa(G[T])}\) when \(G[T]\) is bipartite, where \(\kappa\) counts
+components. Otherwise only the cover admits an assignment. The weights
+are \(\lambda^{|S|+|D'|}\) in either case. Thus Zhao's double-cover
+argument~\cite{zhao} gives the identity
+\[
+ \frac{Z_G(\lambda)^2}{Z_{\widetilde G}(\lambda)}
+ =\Prob_{\widetilde G,\lambda}\bigl(G[S]\ \text{is bipartite}\bigr).
+\]
+
+If \(G\) has odd girth \(h\), the two polynomials agree through degree
+\(h-1\). The coefficient of \(w^h\) in \(Z_{\widetilde G}-Z_G^2\) is
+\(2N_h\), where \(N_h\) is the number of unoriented \(h\)-cycles.
+Indeed a contributing support at order \(h\) must consist of a shortest
+odd cycle, which has no chord, with \(D'=\varnothing\). Its two constant
+layer assignments both contribute. Since
+\[
+ \log Z(w)=-\sum_{k\ge1}\frac{w^k}{k}\sum_{\zeta:Z(\zeta)=0}\zeta^{-k}
+\]
+near zero, the first \(h-1\) reciprocal-root power sums agree as well.
+For a bipartite base the polynomials agree identically. For arbitrarily
+large prescribed girth, take a regular base with independence density
+\((2+o(1))L/d\) by~\cite{friezeluczak,wormald}. The two copies preserve
+this density and the cover has density \(1/2\). Thus even agreement of
+any fixed number of moments permits different maximum densities.
+
+\section{Component imbalances, cuts, and critical colorings}
+
+\subsection{Two independent samples and a cut}
+
+Take independent hard-core samples \(X,Y\) at the same activity
+\(\lambda>0\). Each component \(C\) of \(G[X\triangle Y]\) is bipartite.
+Write \(b_C=\big||C\cap X|-|C\cap Y|\big|\). Keeping the common vertices
+and the larger side of each component gives an independent set, since
+neither another component nor a common vertex has an edge to that side.
+Its expected size and the fluctuations of \(|X|\) give
+\begin{equation}\label{eq:replicas}
+ \alpha(G)\ge n\rho_G(\lambda)+\tfrac12\E\sum_C b_C,\qquad
+ 2\Var_\lambda(|X|)=\E\sum_C b_C^2 .
+\end{equation}
+For the first formula the rounded size for a fixed pair is
+\((|X|+|Y|+\sum_C b_C)/2\). For the second, condition on the union and
+intersection. Both orientations of every component have the same product
+weight, and the orientations are independent fair choices. The conditional
+second moment of \(|X|-|Y|\) is therefore \(\sum_C b_C^2\).
+For two maximum sets every component is balanced. In fact each component
+has a perfect matching by Hall's theorem, since a deficient subset of
+one side could replace its smaller neighborhood in the other maximum.
+
+Writing \(p_v=\Prob(v\in X)\), singleton components have expected count
+\(2\sum_v p_v^2/\lambda\). One orientation requires \(v\in X\) and
+\(Y\cap N[v]=\varnothing\), and toggling \(v\) shows that the second
+event has probability \(p_v/\lambda\). For example, at activity one,
+marginals uniformly asymptotic to \(L/d\) yield only order \(nL^2/d^2\)
+from singletons. Conversely, if a triangle-free sequence of maximum
+degree \(d\) has \(\alpha(G)=(1+o(1))nL/d\), then \eqref{eq:replicas}
+and the activity-one bound~\cite{davies} force
+\(\E\sum_C b_C=o(nL/d)\).
+
+A cut measures another possible source of gain. If \(G\) is triangle-free
+of average degree \(d>0\) and a cut crosses a fraction \(\beta\) of its
+edges, the two sides have vertex-weighted mean internal degree
+\(d(1-\beta)\). Apply \eqref{eq:shearer} on each nonempty side,
+use convexity, and take the larger of the two independent sets. This gives
+\begin{equation}\label{eq:cut}
+ \alpha(G)\ge \tfrac n2 f\big(d(1-\beta)\big).
+\end{equation}
+For a cut with \(\beta\ge1/2+\delta\), fixed \(0<\delta<1/2\), this yields
+a factor \(1/(1-2\delta)+o(1)\) on \(nL/d\). More generally, if
+\(\alpha(G)\le(C+o(1))nL/d\), the maximum cut fraction is at most
+\(1-1/(2C)+o(1)\). Indeed, along any subsequence exceeding this threshold
+by a fixed positive amount, monotonicity and the asymptotic
+\(f(x)\sim\log(x)/x\) contradict \eqref{eq:cut}. For a near-Shearer
+regular sequence, the maximum cut fraction must therefore tend to \(1/2\),
+since a random cut crosses half the edges in expectation. For coloring,
+a partition with \emph{maximum} internal degree at most
+\((1/2-\delta)d\) on each side gives a coloring with
+\((1-2\delta+o(1))d/L\) colors by applying~\cite{molloy} on the two
+sides with disjoint palettes.
+
+\subsection{Kempe paths in a critical graph}
+
+Suppose that \(H\) is a minimal induced subgraph that has no proper
+\(q\)-coloring, with \(q\ge2\). For every \(v\) the graph \(H-v\) is
+\(q\)-colorable. Writing \(P_H(q)\) for the number of proper
+\(q\)-colorings and taking a uniform proper coloring \(\sigma\) of \(H-v\)
+gives the exact extension identity
+\[
+ \frac{P_H(q)}{P_{H-v}(q)}
+   =\E_\sigma\big[q-|\sigma(N(v))|\big].
+\]
+Its left side is zero, so every coloring sees all \(q\) colors at \(v\).
+Moreover, for distinct \(i,j\), some component of the graph induced by
+colors \(i,j\) contains both an \(i\)-neighbor and a \(j\)-neighbor of
+\(v\). Otherwise interchanging \(i,j\) on the components containing an
+\(i\)-neighbor frees \(i\) at \(v\). Choose a simple path between the two
+neighbors in such a component. It is alternating and has odd length, so
+closing it through \(v\) produces an odd cycle. If \(h\) is the odd girth
+of \(H\), each path has at least \(h-2\) edges. Different color pairs use
+disjoint edge sets, whence
+\[
+ |E(H-v)|\ge \binom{q}{2}(h-2).
+\]
+For bounded maximum degree this only forces the order of a critical
+graph to be large.
+
+To see the quantifier on colorings, join \(v\) to \(q\ge3\) terminals and
+connect each pair of terminals by an internally disjoint path of odd length
+\(\ell\ge3\). In \(H-v\), color the terminals distinctly and alternate
+their endpoint colors along each path. Every pair is locked in that
+coloring. The girth is \(\ell+2\), and the \(\binom q2\ell\) edges
+outside \(v\) give equality in the edge count. The whole graph nevertheless
+has a proper three-coloring. Give every terminal the same color, alternate
+the two other colors on the path interiors, and give \(v\) either of those
+two colors. Criticality requires locking in \emph{every} coloring after a
+vertex deletion. The length and number of Kempe paths in a single
+coloring cannot supply that conclusion.
+
+On the regular tree the branches at \(v\) are disjoint. Giving their
+roots independent uniform colors leaves \(q(1-1/q)^d\) colors missing
+in expectation. For \(q\sim a d/L\), \(0<a<1\), this quantity is
+\(d^{\,1-1/a+o(1)}\). Even a rare extension would suffice in the
+finite critical-graph argument. The tree calculation leaves open
+whether such an extension occurs under the joint neighbor-color law
+of a finite graph in this range.
+
+\section{Finite examples}
+
+Small instances allow the two minima to be computed without asymptotic
+estimates. Table~\ref{tab:finite} gives the results. For a bipartite
+residual graph the incidence consists of points in \(r\) rows over a prime
+field and lines of \(d\) distinct slopes. The residual matchings are added
+across two parts while excluding edges that would close a cycle of length
+less than five. For a matching residual, the plant is a random simple cubic
+graph's vertex set and each of its edges becomes an outside vertex joined
+to both endpoints. A perfect matching is then added on the outside
+vertices, with rejection until the full graph has girth at least five.
+
+\begin{table}[htbp]
+\centering
+\caption{Finite planted examples of girth five. A lower bound on the
+direct radius records an exhaustive search only through deletion size
+three. A dash denotes an uncomputed path depth.}
+\label{tab:finite}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Residual graph & \(d\) & \(n\) & \(m\) & \(\alpha(G)\) & \(\RR(I)\) & \(\DD(I)\)\\
+\midrule
+Bipartite & 4 & 42 & 14 & \(\ge15\) & 5 & 2\\
+Bipartite & 6 & 136 & 34 & \(\ge51\) & 5 & 2\\
+Bipartite & 8 & 341 & 93 & \(\ge124\) & \(\ge4\) & ---\\
+Matching & 3 & 30 & 12 & 13 & 6 & 2\\
+Matching & 3 & 40 & 16 & 17 & 7 & 2\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The direct search enumerates deletion sets in increasing size and tests
+eligible subsets of size \(|U|+1\). The path search is breadth-first in
+the graph of independent sets above each successive size cutoff. For the
+40-vertex example, the maximum replacement counts at deletion sizes
+\(6,7,8,10\) are \(6,8,9,11\), respectively. Thus a direct gain first
+requires seven deletions, whereas a path can reach size seventeen while
+always retaining at least fourteen vertices.
+
+The accompanying program also exhausts the 172 nonempty triangle-free
+graphs in the graph atlas through seven vertices, their 382 maximum sets,
+and the resulting 6,046 deletion subsets. It checks the exchange inequality
+and the exact first moments for eligible vertices and edges at \(p=1/2\).
+For the coupling, complete enumeration of pairings of twelve stubs, six
+marked, gives \(1,15,45,15\) internal matching patterns at sizes
+\(0,1,2,3\), with \(720,360,90,15\) completions per pattern, respectively.
+The same 10,395 pairings check the first-moment count for \(d=2,n=6\).
+Enumeration of all ordered independent-set pairs in the Petersen and
+Heawood graphs checks the variance and singleton identities by integer
+arithmetic. Numerical polynomial roots and evaluations at positive
+activity are recorded separately from the exact enumerations.
+
+The proofs of the four theorems are analytic. The finite calculations
+illustrate different exchange costs and check identities on specified
+graphs. An unconditional improvement of Shearer's independence constant
+or the Johansson--Molloy coloring constant remains open. In particular,
+the planted examples specify a difficult starting set, while the
+extremal question asks for the existence of a large independent set
+anywhere in the graph.
+
+\section*{Author contributions and use of AI}
+
+Qian Peng and Peiwei Wu conceived the research program, posed the problem of exchange and path-depth barriers at the Shearer threshold, directed the proof strategy, and take responsibility for the content of the paper. AI assistants (Codex and Antigravity) contributed to proof exploration, verification scripting, and manuscript drafting.
+
+\begin{thebibliography}{99}
+
+\bibitem{bandyo}
+A. Bandyopadhyay and D. Gamarnik.
+\href{https://doi.org/10.1002/rsa.20236}{Counting without sampling:
+Asymptotics of the log-partition function for certain statistical physics
+models}. \emph{Random Structures Algorithms} \textbf{33} (2008), no.~4,
+452--479.
+
+\bibitem{chen}
+Z. Chen, C. Wang and X. Zhang.
+\href{https://arxiv.org/abs/2610.40510v2}{Zero-freeness for random regular
+graphs up to the replica symmetry breaking threshold}.
+arXiv:2610.40510v2 (2026).
+
+\bibitem{coja}
+A. Coja-Oghlan and C. Efthymiou.
+\href{https://doi.org/10.1002/rsa.20550}{On independent sets in random
+graphs}. \emph{Random Structures Algorithms} \textbf{47} (2015), no.~3,
+436--486.
+
+\bibitem{davies}
+E. Davies, M. Jenssen, W. Perkins and B. Roberts.
+\href{https://doi.org/10.1090/proc/13728}{On the average size of independent
+sets in triangle-free graphs}. \emph{Proc. Amer. Math. Soc.} \textbf{146}
+(2018), no.~1, 111--124.
+
+\bibitem{frieze}
+A. M. Frieze.
+\href{https://doi.org/10.1016/0012-365X(90)90149-C}{On the independence
+number of random graphs}. \emph{Discrete Math.} \textbf{81} (1990), no.~2,
+171--175.
+
+\bibitem{friezeluczak}
+A. M. Frieze and T. {\L}uczak.
+\href{https://doi.org/10.1016/0095-8956(92)90070-E}{On the independence and
+chromatic numbers of random regular graphs}. \emph{J. Combin. Theory
+Ser. B} \textbf{54} (1992), no.~1, 123--132.
+
+\bibitem{ito}
+T. Ito, H. Mizuta, N. Nishimura and A. Suzuki.
+\href{https://doi.org/10.1007/s10878-020-00630-z}{Incremental optimization
+of independent sets under the reconfiguration framework}.
+\emph{J. Comb. Optim.} \textbf{43} (2022), no.~5, 1264--1279.
+
+\bibitem{molloy}
+M. Molloy.
+\href{https://doi.org/10.1016/j.jctb.2018.06.007}{The list chromatic number
+of graphs with small clique number}. \emph{J. Combin. Theory Ser. B}
+\textbf{134} (2019), 264--284.
+
+\bibitem{morris}
+R. Morris.
+\href{https://doi.org/10.1137/25M1833369}{Some recent results in Ramsey
+theory}. In \emph{Proceedings of the International Congress of
+Mathematicians 2026}, vol.~2, Plenary Lectures, SIAM, 2026, 210--239.
+
+\bibitem{rahman}
+M. Rahman and B. Vir\'ag.
+\href{https://doi.org/10.1214/16-AOP1094}{Local algorithms for independent
+sets are half-optimal}. \emph{Ann. Probab.} \textbf{45} (2017), no.~3,
+1543--1577.
+
+\bibitem{shearer}
+J. B. Shearer.
+\href{https://doi.org/10.1016/0012-365X(83)90273-X}{A note on the
+independence number of triangle-free graphs}. \emph{Discrete Math.}
+\textbf{46} (1983), no.~1, 83--87.
+
+\bibitem{wormald}
+N. C. Wormald.
+\href{https://doi.org/10.1016/S0095-8956(81)80022-6}{The asymptotic
+distribution of short cycles in random regular graphs}. \emph{J. Combin.
+Theory Ser. B} \textbf{31} (1981), no.~2, 168--182.
+
+\bibitem{zhao}
+Y. Zhao.
+\href{https://doi.org/10.1017/S0963548309990538}{The number of independent
+sets in a regular graph}. \emph{Combin. Probab. Comput.} \textbf{19}
+(2010), no.~2, 315--320.
+\end{thebibliography}
+
+\end{document}
